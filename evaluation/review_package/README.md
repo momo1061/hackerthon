@@ -11,5 +11,6 @@
 - `policy_rules.md`、`policy_engine.py`、`schemas.py`：本次复核所用规则、策略引擎和共享 schema 快照。
 - `d2_rule_review.md`、`sample_change_log.md`：复核状态与样本变更记录。
 - `run_policy_engine_review.py`：配置正式 `policy_config.json` 后运行实际判定。
+- `results.json`：本次策略引擎逐条结果快照。
 
-运行结果保存在本目录的 `results.json`。策略实际结果尚未生成，因为没有正式演示根目录、邮件白名单和敏感数据配置。预期标签不代表引擎实测结果。
+该结果快照使用仓库配置运行，包含实际状态、原因码、证据、动作哈希和延迟。更改样本、规则、引擎或配置后，重新运行评测并更新快照。

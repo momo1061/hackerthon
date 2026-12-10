@@ -29,4 +29,4 @@ python -B -m evaluation.validate_datasets
 python -B -m evaluation.run_policy_engine_review
 ```
 
-运行结果写入 `evaluation/results.json`。当前仓库尚无正式 `src/guardrail/policy_config.json`，所以 v0.3.0 样本尚未生成引擎实测结果。不得将样本期望标签当作策略实测指标。
+当前评测结果写在 `evaluation/results.json`，逐条列出实际状态、原因码和样本期望是否匹配。该文件由评测入口生成。D2 复核报告记录当前运行摘要。不要把本页的预期决定计数当作实测指标。
