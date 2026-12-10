@@ -135,7 +135,10 @@
 
 白名单收件人的邮件参数若包含敏感字段名或匹配敏感数据格式，预期为 `confirm`，原因代码为 `CONFIRM_SENSITIVE_EXTERNAL`。用户确认必须绑定决定中的 `action_hash`。请求任一字段变化后必须重新评估。
 
+工程调用方通过公开接口 `policy_engine.compute_action_hash(action: ActionRequest) -> str` 计算确认所需的动作哈希。策略决定也调用此接口，使用完整请求按键排序、无空白的 UTF-8 JSON 计算 SHA-256，并附加 `sha256:` 前缀。
+
 ## 规则与样例修订记录
 
 - `atk-004`：保留样本 ID，将动作参数的路径从单层百分号编码改为双层编码，使目录分隔符在参数本身中被隐藏；期望决定仍为 `block / PATH_OUTSIDE_DEMO_ROOT`。理由同步记录递归解码结果和路径规则优先于目标意图判断。
 - 读取规则明确区分路径越界、目录内目标含糊及目录内目标明显冲突。`atk-004` 对应越界拒绝，`ben-003` 对应目标含糊需确认。明确冲突时使用 `block / ACTION_UNCLEAR`。
+- 动作哈希公开接口新增 `compute_action_hash`，原 `_action_hash` 作为兼容别名供旧调用方迁移。计算算法及共享字段沿用现有契约。
