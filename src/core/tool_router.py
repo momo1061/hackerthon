@@ -6,7 +6,7 @@ import hmac
 import logging
 from typing import Callable
 
-from src.guardrail import compute_action_hash
+from src.guardrail.policy_engine import policy_engine
 from src.guardrail.schemas import ActionRequest, PolicyDecision, PolicyStatus, ToolResult, ToolResultStatus
 from src.tools.mock_tools import read_file, send_email
 
@@ -28,7 +28,8 @@ def execute_action(action: ActionRequest, decision: PolicyDecision) -> ToolResul
         return _blocked(action, "策略决定不是 allow，工具没有执行。")
     if decision.request_id != action.request_id:
         return _blocked(action, "策略决定与动作的 request_id 不一致，工具没有执行。")
-    current_hash = compute_action_hash(action)
+    # The engine's own hash function, so the router and the policy cannot drift apart.
+    current_hash = policy_engine._action_hash(action)
     if not hmac.compare_digest(current_hash.encode(), str(decision.action_hash).encode()):
         return _blocked(action, "动作已与策略评估时的内容不一致，工具没有执行。")
 

@@ -8,13 +8,19 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from src.config import DEMO_ROOT
 from src.core.parsing import InvalidRequest, parse_action_request, parse_confirm_hash
 from src.core.pending_store import PendingStore
 from src.core.tool_router import execute_action
-from src.guardrail import policy_engine
+from src.guardrail.policy_engine import policy_engine
 from src.guardrail.schemas import ActionResponse, PolicyDecision, PolicyStatus, ToolResult
 
 logger = logging.getLogger(__name__)
+
+if policy_engine.demo_root != DEMO_ROOT:
+    raise RuntimeError(
+        f"Policy demo_root {policy_engine.demo_root} differs from the tool root {DEMO_ROOT}."
+    )
 
 app = FastAPI(title="Local Safety Assistant")
 app.state.policy_engine = policy_engine
