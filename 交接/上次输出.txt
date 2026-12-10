@@ -1,0 +1,2 @@
+除更新后的 d1_draft.jsonl 外，建议按成员分发这些文件：
+- 工程负责人：src/guardrail/schemas.py、src/guardrail/policy_engine.py、src/guardrail/policy_config.json、src/guardrail/policy_rules.md。供他们接入策略接口和模拟工具，并确认演示目录与邮件白名单配置。
