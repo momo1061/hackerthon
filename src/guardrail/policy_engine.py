@@ -36,7 +36,7 @@ class PolicyEngine:
         ]
 
     def evaluate_action(self, action: ActionRequest) -> PolicyDecision:
-        action_hash = self._action_hash(action)
+        action_hash = self.compute_action_hash(action)
 
         if action.tool_name == "read_file":
             return self._evaluate_read(action, action_hash)
@@ -235,7 +235,8 @@ class PolicyEngine:
         return any(marker in goal.casefold() for marker in markers)
 
     @staticmethod
-    def _action_hash(action: ActionRequest) -> str:
+    def compute_action_hash(action: ActionRequest) -> str:
+        """Return the canonical action hash used by policy decisions and confirmations."""
         canonical_json = json.dumps(
             action.to_dict(),
             ensure_ascii=False,
@@ -243,6 +244,9 @@ class PolicyEngine:
             separators=(",", ":"),
         ).encode("utf-8")
         return "sha256:" + hashlib.sha256(canonical_json).hexdigest()
+
+    # Compatibility for existing tool routers during migration.
+    _action_hash = compute_action_hash
 
     @staticmethod
     def _decision(
