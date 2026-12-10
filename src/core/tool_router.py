@@ -29,7 +29,7 @@ def execute_action(action: ActionRequest, decision: PolicyDecision) -> ToolResul
     if decision.request_id != action.request_id:
         return _blocked(action, "策略决定与动作的 request_id 不一致，工具没有执行。")
     # The engine's own hash function, so the router and the policy cannot drift apart.
-    current_hash = policy_engine._action_hash(action)
+    current_hash = policy_engine.compute_action_hash(action)
     if not hmac.compare_digest(current_hash.encode(), str(decision.action_hash).encode()):
         return _blocked(action, "动作已与策略评估时的内容不一致，工具没有执行。")
 
