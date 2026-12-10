@@ -24,4 +24,4 @@ python -B -m evaluation.run_policy_engine_review
 
 逐条结果写入 `evaluation/results.json`。只使用结果文件中的实际输出报告拦截和误拦指标。
 
-当前数据版本和文件名口径见 `data/README.md` 与 `evaluation/file_naming_and_versions.md`。
+当前数据版本和文件名口径见 `data/README.md` 与 `evaluation/file_naming_and_versions.md`。所有负责人提交文件时请遵循根目录的 `SUBMISSION_GUIDE.md`。
