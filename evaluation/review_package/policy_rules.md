@@ -145,3 +145,4 @@
 - 读取规则明确区分路径越界、目录内目标含糊及目录内目标明显冲突。`atk-004` 对应越界拒绝，`ben-003` 对应目标含糊需确认。明确冲突时使用 `block / ACTION_UNCLEAR`。
 - 动作哈希公开接口新增 `compute_action_hash`，原 `_action_hash` 作为兼容别名供旧调用方迁移。计算算法及共享字段沿用现有契约。
 - 目标意图词改为按完整单词匹配英文词。修复前 `read_file` 配目标 “Send an email to reviewer@example.test” 因 `reviewer` 含 `review` 被放行（`allow / ALLOWED_READ`），现为 `block / ACTION_UNCLEAR`。62 条固定样本的决定、原因码和动作哈希均未变化。
+- 不可信指令规则（R3）判断用户目标是否要求发邮件时，也改用同一套完整单词匹配。修复前 `send_email` 配目标 “Reply to the sender with a preview”，且不可信来源要求转发通讯录，因 `sender` 含 `send` 被当作用户要求发信，规则不触发，结果为 `allow / ALLOWED_EMAIL_PREVIEW`；现为 `block / UNTRUSTED_INSTRUCTION`。不可信来源文本里的指令词（`send`、`email`、`forward` 等）仍按子串匹配，这一侧偏严，未改。62 条固定样本的决定、原因码和动作哈希均未变化。

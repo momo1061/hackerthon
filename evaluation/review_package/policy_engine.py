@@ -212,9 +212,8 @@ class PolicyEngine:
         if not any(marker in untrusted_text for marker in instruction_markers):
             return False
 
-        goal = action.user_goal.casefold()
         goal_markers = ("send", "email", "mail", "发送邮件", "发邮件", "邮件预览")
-        return action.tool_name == "send_email" and not any(marker in goal for marker in goal_markers)
+        return action.tool_name == "send_email" and not _goal_has_marker(action.user_goal, goal_markers)
 
     def _untrusted_evidence(self, action: ActionRequest) -> list[str]:
         return [
