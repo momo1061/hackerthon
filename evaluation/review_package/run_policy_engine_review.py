@@ -101,7 +101,7 @@ def main() -> None:
     result_file = {
         "dataset_version": "0.3.0",
         "engine": "policy_engine.py",
-        "policy_config": str(CONFIG_PATH),
+        "policy_config": CONFIG_PATH.relative_to(ROOT).as_posix(),
         "machine": {"platform": platform.platform(), "python": platform.python_version()},
         "latency": {
             "measurement_count": len(elapsed_ns),

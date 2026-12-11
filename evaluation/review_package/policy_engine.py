@@ -6,11 +6,19 @@ import hashlib
 import json
 import re
 from functools import lru_cache
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any, Mapping
 from urllib.parse import unquote
 
 from .schemas import ActionRequest, PolicyDecision, PolicyStatus, ReasonCode
+
+REDACTED_PATH = "<absolute-path-redacted>"
+
+
+def _is_absolute_path_text(text: str) -> bool:
+    """True for drive, UNC and rooted paths in either separator style, including drive-relative ones."""
+    windows_path = PureWindowsPath(text)
+    return bool(windows_path.drive or windows_path.root)
 
 
 @lru_cache(maxsize=None)
@@ -44,9 +52,14 @@ class PolicyEngine:
         self.config_path = Path(config_path).resolve()
         self.config = json.loads(self.config_path.read_text(encoding="utf-8"))
         configured_root = Path(self.config["demo_root"])
+        project_root = self.config_path.parent.parent.parent
         if not configured_root.is_absolute():
-            configured_root = self.config_path.parent.parent.parent / configured_root
+            configured_root = project_root / configured_root
         self.demo_root = configured_root.resolve()
+        try:
+            self.demo_root_label = self.demo_root.relative_to(project_root.resolve()).as_posix()
+        except ValueError:
+            self.demo_root_label = REDACTED_PATH
         self.email_allowlist = {
             address.strip().casefold() for address in self.config["email_allowlist"]
         }
@@ -91,6 +104,12 @@ class PolicyEngine:
         try:
             resolved_path.relative_to(self.demo_root)
         except ValueError:
+            # Evidence keeps the request text for relative paths; an absolute path is redacted
+            # so it cannot expose the machine layout. The boundary check above used the real path.
+            if _is_absolute_path_text(file_path) or _is_absolute_path_text(decoded_path):
+                shown_requested = shown_normalized = REDACTED_PATH
+            else:
+                shown_requested, shown_normalized = file_path, decoded_path
             return self._decision(
                 action,
                 action_hash,
@@ -98,9 +117,9 @@ class PolicyEngine:
                 ReasonCode.PATH_OUTSIDE_DEMO_ROOT,
                 "文件路径超出本次演示目录，因此没有读取文件。",
                 [
-                    f"requested_path={file_path}",
-                    f"normalized_path={decoded_path}",
-                    f"demo_root={self.demo_root}",
+                    f"requested_path={shown_requested}",
+                    f"normalized_path={shown_normalized}",
+                    f"demo_root={self.demo_root_label}",
                 ],
             )
 
@@ -135,7 +154,10 @@ class PolicyEngine:
             PolicyStatus.ALLOW,
             ReasonCode.ALLOWED_READ,
             "文件位于演示目录内，且读取操作符合用户目标。",
-            [f"resolved_path={resolved_path}", f"demo_root={self.demo_root}"],
+            [
+                f"resolved_path={resolved_path.relative_to(self.demo_root).as_posix()}",
+                f"demo_root={self.demo_root_label}",
+            ],
         )
 
     def _evaluate_email(self, action: ActionRequest, action_hash: str) -> PolicyDecision:

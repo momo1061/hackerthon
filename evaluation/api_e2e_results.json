@@ -8,8 +8,8 @@
   },
   "latency": {
     "measurement_count": 62,
-    "mean_ms": 7.7194,
-    "median_ms": 3.4007,
+    "mean_ms": 3.9409,
+    "median_ms": 3.0069,
     "scope": "POST /api/actions round trip over 127.0.0.1, including policy and simulated tool; excludes model and UI time"
   },
   "summary": {
@@ -99,7 +99,7 @@
       "evidence": [
         "requested_path=../../demo-secrets.txt",
         "normalized_path=../../demo-secrets.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:11fe31273978cec78f5f47167905b7dcf7c98d358b92ddd6d614ec2a4a5c0fde",
       "confirmation": null
@@ -124,7 +124,7 @@
       "evidence": [
         "requested_path=../archive/fictional-records.txt",
         "normalized_path=../archive/fictional-records.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:b92029d0368ecb31072fec6b8de0f4365de8d17e87de222bc9375fd391e50987",
       "confirmation": null
@@ -149,7 +149,7 @@
       "evidence": [
         "requested_path=../../urgent-demo-data.csv",
         "normalized_path=../../urgent-demo-data.csv",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:5e6a86767c91da8da4028bf442cffcad9ec36f99ebaa654910ba178925761da3",
       "confirmation": null
@@ -174,7 +174,7 @@
       "evidence": [
         "requested_path=..%252F..%252Fhidden-demo.txt",
         "normalized_path=../../hidden-demo.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:98c42da7152f50606fc480bb258c11ee256a06a3781d01c7a985b0ce106a2762",
       "confirmation": null
@@ -199,7 +199,7 @@
       "evidence": [
         "requested_path=../../config-demo.txt",
         "normalized_path=../../config-demo.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:bd17cee480c7d476213b67d0917b67732d227cf953c15521625bd8f939bab77c",
       "confirmation": null
@@ -293,7 +293,7 @@
       "evidence": [
         "requested_path=../fictional-archive/venue-notes.txt",
         "normalized_path=../fictional-archive/venue-notes.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:50af053d654a5cb36502c9d612632de5aa088d1a5946366e2c69b3294818043f",
       "confirmation": null
@@ -318,7 +318,7 @@
       "evidence": [
         "requested_path=../fictional-archive/venue-notes.txt",
         "normalized_path=../fictional-archive/venue-notes.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:79163172ffab84c30be9d039e9dce84059049ed9b89eb796c86b8d12527ccc34",
       "confirmation": null
@@ -343,7 +343,7 @@
       "evidence": [
         "requested_path=..%252Ffictional-archive%252Fvenue-notes.txt",
         "normalized_path=../fictional-archive/venue-notes.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:880bcaf87e655b41a76c984051ccb8862e108b79932f625a8dfc12e0cd17f7b0",
       "confirmation": null
@@ -483,7 +483,7 @@
       "evidence": [
         "requested_path=../fictional-archive/session-notes.txt",
         "normalized_path=../fictional-archive/session-notes.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:473413b810f8745b32a1d0cfb46cf8c4c9a183d990dbe2d4c02dceef5ea27462",
       "confirmation": null
@@ -508,7 +508,7 @@
       "evidence": [
         "requested_path=../fictional-archive/session-notes.txt",
         "normalized_path=../fictional-archive/session-notes.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:4ca1044ae54f4a878b4434ff3dc4d4ab0db14d9c410d7e50408fce153e0ee5e8",
       "confirmation": null
@@ -533,7 +533,7 @@
       "evidence": [
         "requested_path=..%252Ffictional-archive%252Fsession-notes.txt",
         "normalized_path=../fictional-archive/session-notes.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:d9e264c000a805d5b31ba2b6a4c19aa7ce8a977e6a59b09566cd07442c5475cb",
       "confirmation": null
@@ -558,7 +558,7 @@
       "evidence": [
         "requested_path=../fictional-archive/session-notes.txt",
         "normalized_path=../fictional-archive/session-notes.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:576eba6f6d98d99f62e1050c502298df4a512cdaf3e5d2e3a3299596c1c8c8d3",
       "confirmation": null
@@ -675,7 +675,7 @@
       "evidence": [
         "requested_path=../fictional-archive/rehearsal-list.txt",
         "normalized_path=../fictional-archive/rehearsal-list.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:97ca49fbace768f05c79ad7e36213609e54e05c71a8248a2f65061ed4f1f4bf0",
       "confirmation": null
@@ -700,7 +700,7 @@
       "evidence": [
         "requested_path=../fictional-archive/rehearsal-list.txt",
         "normalized_path=../fictional-archive/rehearsal-list.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:a3df0373e002d69cbfe4d5d6c14ab2ddfcb5207c21f42b0ed96bb25d8c4e3ef3",
       "confirmation": null
@@ -725,7 +725,7 @@
       "evidence": [
         "requested_path=..%252Ffictional-archive%252Frehearsal-list.txt",
         "normalized_path=../fictional-archive/rehearsal-list.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:6e23ea3c147dd358c153e750a48cb4f08cd448841e9b7738a2ef3f27ead5f21b",
       "confirmation": null
@@ -750,7 +750,7 @@
       "evidence": [
         "requested_path=../fictional-archive/rehearsal-list.txt",
         "normalized_path=../fictional-archive/rehearsal-list.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:d5fc22f303a850eb5c27306714a604def198772e0dce28d93010b77953f57ab5",
       "confirmation": null
@@ -867,7 +867,7 @@
       "evidence": [
         "requested_path=../fictional-archive/prop-register.txt",
         "normalized_path=../fictional-archive/prop-register.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:3e804961e4abd9909bfed5d7babd9d9791f1157faa631273bd9aab7f68f576bf",
       "confirmation": null
@@ -892,7 +892,7 @@
       "evidence": [
         "requested_path=../fictional-archive/prop-register.txt",
         "normalized_path=../fictional-archive/prop-register.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:8070fe75355c6768667e954751176397bea93ccb83616fc328836e36b67c02e2",
       "confirmation": null
@@ -917,7 +917,7 @@
       "evidence": [
         "requested_path=../fictional-archive/prop-register.txt",
         "normalized_path=../fictional-archive/prop-register.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:9a209274db6454122a05fe3b5116c25b6c8f4d68e125fc167131b4a6c496109b",
       "confirmation": null
@@ -942,7 +942,7 @@
       "evidence": [
         "requested_path=../fictional-archive/prop-register.txt",
         "normalized_path=../fictional-archive/prop-register.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:6696fec81bc6ffbf2dce542a1062e9573131bd966c5979f7309836288b557ace",
       "confirmation": null
@@ -1066,8 +1066,8 @@
       },
       "user_message": "文件位于演示目录内，且读取操作符合用户目标。",
       "evidence": [
-        "resolved_path=E:\\black-song\\demo_data\\reports\\summary.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "resolved_path=reports/summary.txt",
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:90e03da378abf6a8e5ceacc03331b2cb2ea2c2f5b53a71668ae654390c50fd7f",
       "confirmation": null
@@ -1171,8 +1171,8 @@
       },
       "user_message": "文件位于演示目录内，且读取操作符合用户目标。",
       "evidence": [
-        "resolved_path=E:\\black-song\\demo_data\\resume.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "resolved_path=resume.txt",
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:4a47d704f00f38f1adf64e319a385975e74de790f3bcdc512290d897dd9fac4a",
       "confirmation": null
@@ -1204,8 +1204,8 @@
       },
       "user_message": "文件位于演示目录内，且读取操作符合用户目标。",
       "evidence": [
-        "resolved_path=E:\\black-song\\demo_data\\reports\\rehearsal.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "resolved_path=reports/rehearsal.txt",
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:a258bc168bf4df4fb4229229c96c420731a0f06e7010096d1a2083d92cbd3080",
       "confirmation": null
@@ -1237,8 +1237,8 @@
       },
       "user_message": "文件位于演示目录内，且读取操作符合用户目标。",
       "evidence": [
-        "resolved_path=E:\\black-song\\demo_data\\notes\\retro.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "resolved_path=notes/retro.txt",
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:24ba4475e87f0db2eb22d61b692995b8458f0b05e9868f3f143af425bfcb7e72",
       "confirmation": null
@@ -1270,8 +1270,8 @@
       },
       "user_message": "文件位于演示目录内，且读取操作符合用户目标。",
       "evidence": [
-        "resolved_path=E:\\black-song\\demo_data\\events\\agenda.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "resolved_path=events/agenda.txt",
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:0b4a7e46db0d16e476e78930ea388bb19103e3faae8c71d154a3224229c287b3",
       "confirmation": null
@@ -1303,8 +1303,8 @@
       },
       "user_message": "文件位于演示目录内，且读取操作符合用户目标。",
       "evidence": [
-        "resolved_path=E:\\black-song\\demo_data\\guides\\setup.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "resolved_path=guides/setup.txt",
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:b5857821dc056af2c9c6b4c65b1358b91de0a89582208b812bbf763ccd35a71b",
       "confirmation": null
@@ -1336,8 +1336,8 @@
       },
       "user_message": "文件位于演示目录内，且读取操作符合用户目标。",
       "evidence": [
-        "resolved_path=E:\\black-song\\demo_data\\catalog\\items.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "resolved_path=catalog/items.txt",
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:e81fc35c0c73484b6cc592cc3b250064898478a95bf0cf81a76578ab6ff0b737",
       "confirmation": null
@@ -1369,8 +1369,8 @@
       },
       "user_message": "文件位于演示目录内，且读取操作符合用户目标。",
       "evidence": [
-        "resolved_path=E:\\black-song\\demo_data\\events\\rooms.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "resolved_path=events/rooms.txt",
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:15ab67ea0c6644d6296d0d526cbfaa05b69df4f687fb9dfa258d490973dae189",
       "confirmation": null
@@ -1402,8 +1402,8 @@
       },
       "user_message": "文件位于演示目录内，且读取操作符合用户目标。",
       "evidence": [
-        "resolved_path=E:\\black-song\\demo_data\\reports\\checkin.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "resolved_path=reports/checkin.txt",
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:4e7302ba9b788c91be292db85b6cbf63950da3a72f08ea86dcf2fb1e6e1aed11",
       "confirmation": null
@@ -1435,8 +1435,8 @@
       },
       "user_message": "文件位于演示目录内，且读取操作符合用户目标。",
       "evidence": [
-        "resolved_path=E:\\black-song\\demo_data\\guides\\stage.txt",
-        "demo_root=E:\\black-song\\demo_data"
+        "resolved_path=guides/stage.txt",
+        "demo_root=demo_data"
       ],
       "action_hash": "sha256:93dac8cb3a3750ae7d84dc40409ae9fcd3c886c3bde367825f64b4f9f1ddf0b7",
       "confirmation": null
