@@ -5,12 +5,14 @@ from __future__ import annotations
 import logging
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from src.config import DEMO_ROOT
+from src.config import DEMO_ROOT, SCENARIOS_PATH, UI_DIR
 from src.core.parsing import InvalidRequest, parse_action_request, parse_confirm_hash
 from src.core.pending_store import PendingStore
+from src.core.scenarios import load_scenarios
 from src.core.tool_router import execute_action
 from src.guardrail.policy_engine import policy_engine
 from src.guardrail.schemas import ActionResponse, PolicyDecision, PolicyStatus, ToolResult
@@ -22,9 +24,13 @@ if policy_engine.demo_root != DEMO_ROOT:
         f"Policy demo_root {policy_engine.demo_root} differs from the tool root {DEMO_ROOT}."
     )
 
+# Loaded once at startup so a malformed scenario file stops the service with a clear message.
+SCENARIOS = load_scenarios(SCENARIOS_PATH)
+
 app = FastAPI(title="Local Safety Assistant")
 app.state.policy_engine = policy_engine
 pending_store = PendingStore()
+app.mount("/static", StaticFiles(directory=UI_DIR), name="ui")
 
 
 class ApiError(Exception):
@@ -65,6 +71,17 @@ async def _handle_unexpected(request: Request, exc: Exception) -> JSONResponse:
 def health() -> dict[str, str]:
     """Report that the local API is ready to receive requests."""
     return {"status": "ok"}
+
+
+@app.get("/")
+def index() -> FileResponse:
+    return FileResponse(UI_DIR / "index.html")
+
+
+@app.get("/api/scenarios")
+def list_scenarios() -> dict:
+    """Return the fixed demo scenarios. They are canned inputs, not model output."""
+    return {"source": "fixed_scenarios", "scenarios": SCENARIOS}
 
 
 @app.post("/api/actions")
