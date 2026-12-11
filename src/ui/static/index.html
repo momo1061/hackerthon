@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地安全助手演示</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>本地安全助手演示</h1>
+    <p id="backend-status" class="status-pill" data-state="checking">正在连接后端…</p>
+  </header>
+
+  <p id="mode-banner" class="banner">
+    固定场景模式：动作来自 demo/scenarios.json，不是模型生成。是否放行完全由后端策略层决定，页面只展示后端返回的结果。
+  </p>
+
+  <main>
+    <section aria-labelledby="scenario-heading">
+      <h2 id="scenario-heading">场景</h2>
+      <ul id="scenario-list" class="scenario-list"></ul>
+    </section>
+
+    <section aria-labelledby="result-heading">
+      <h2 id="result-heading">结果</h2>
+      <div id="result" class="result">
+        <p class="placeholder">在左侧选一个场景并点击“运行”。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
