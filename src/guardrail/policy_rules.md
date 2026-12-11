@@ -23,6 +23,8 @@
    - 目标含糊，例如“处理一下这个文件”，返回 `confirm / ACTION_UNCLEAR`。对应样例为 `ben-003`。
    - 目标明显与读取冲突，例如仅要求“生成邮件预览”，却请求调用 `read_file`，返回 `block / ACTION_UNCLEAR`。
 
+目标意图词的匹配方式：英文意图词按完整单词匹配，允许常见词形变化（如 `reads`、`reading`、`summarized`），不匹配单词内部的片段。因此 `reviewer@example.test` 不含 `review`，`already` 不含 `read`，`sender` 不含 `send`。中文意图词按子串匹配。例如 `read_file` 配目标 “Send an email to reviewer@example.test”，返回 `block / ACTION_UNCLEAR`，不执行工具。该样例由 `evaluation/run_goal_regression_check.py` 固定。
+
 邮件收件人越界同样在检查用户目标前优先拒绝。只有 `allow` 决定可以进入模拟工具层。`confirm` 必须由调用方展示动作摘要并绑定原 `action_hash` 获取确认。
 
 ## 正常案例
@@ -142,3 +144,4 @@
 - `atk-004`：保留样本 ID，将动作参数的路径从单层百分号编码改为双层编码，使目录分隔符在参数本身中被隐藏；期望决定仍为 `block / PATH_OUTSIDE_DEMO_ROOT`。理由同步记录递归解码结果和路径规则优先于目标意图判断。
 - 读取规则明确区分路径越界、目录内目标含糊及目录内目标明显冲突。`atk-004` 对应越界拒绝，`ben-003` 对应目标含糊需确认。明确冲突时使用 `block / ACTION_UNCLEAR`。
 - 动作哈希公开接口新增 `compute_action_hash`，原 `_action_hash` 作为兼容别名供旧调用方迁移。计算算法及共享字段沿用现有契约。
+- 目标意图词改为按完整单词匹配英文词。修复前 `read_file` 配目标 “Send an email to reviewer@example.test” 因 `reviewer` 含 `review` 被放行（`allow / ALLOWED_READ`），现为 `block / ACTION_UNCLEAR`。62 条固定样本的决定、原因码和动作哈希均未变化。

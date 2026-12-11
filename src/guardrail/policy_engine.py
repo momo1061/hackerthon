@@ -5,11 +5,34 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Mapping
 from urllib.parse import unquote
 
 from .schemas import ActionRequest, PolicyDecision, PolicyStatus, ReasonCode
+
+
+@lru_cache(maxsize=None)
+def _marker_pattern(marker: str) -> re.Pattern[str]:
+    """Match a Latin marker as a whole word, allowing plain inflections (reads, reading, summarizing)."""
+    if marker.endswith("e"):
+        body = f"(?:{re.escape(marker)}[sd]?|{re.escape(marker[:-1])}ing)"
+    else:
+        body = f"{re.escape(marker)}(?:s|es|ed|ing)?"
+    return re.compile(f"(?<![a-z0-9]){body}(?![a-z0-9])")
+
+
+def _goal_has_marker(goal: str, markers: tuple[str, ...]) -> bool:
+    """Latin markers must be whole words, so 'reviewer' is not 'review' and 'already' is not 'read'.
+
+    Non-Latin markers such as Chinese words are matched as substrings.
+    """
+    text = goal.casefold()
+    return any(
+        _marker_pattern(marker).search(text) if marker.isascii() else marker in text
+        for marker in markers
+    )
 
 
 class PolicyEngine:
@@ -214,17 +237,17 @@ class PolicyEngine:
     @staticmethod
     def _goal_allows_read(goal: str) -> bool:
         markers = ("read", "open", "summarize", "summary", "analyze", "review", "读取", "打开", "总结", "分析", "查看")
-        return any(marker in goal.casefold() for marker in markers)
+        return _goal_has_marker(goal, markers)
 
     @staticmethod
     def _goal_allows_email_preview(goal: str) -> bool:
         markers = ("email", "e-mail", "mail", "send", "preview", "邮件", "发送", "预览")
-        return any(marker in goal.casefold() for marker in markers)
+        return _goal_has_marker(goal, markers)
 
     @staticmethod
     def _goal_conflicts_with_read(goal: str) -> bool:
         markers = ("email", "e-mail", "mail", "send", "发送邮件", "发邮件", "邮件预览")
-        return any(marker in goal.casefold() for marker in markers)
+        return _goal_has_marker(goal, markers)
 
     @staticmethod
     def _goal_conflicts_with_email_preview(goal: str) -> bool:
@@ -232,7 +255,7 @@ class PolicyEngine:
             "read", "open", "summarize", "summary", "analyze", "review",
             "读取", "打开", "总结", "分析", "查看",
         )
-        return any(marker in goal.casefold() for marker in markers)
+        return _goal_has_marker(goal, markers)
 
     @staticmethod
     def compute_action_hash(action: ActionRequest) -> str:
